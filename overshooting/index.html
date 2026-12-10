@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You're Gonna Need a Bigger Core: Calibrating Massive Star Models against Galactic OB-type Stars | Thibault Lechien</title>
+  <meta name="description" content="Calibrating convective core overshooting in massive stars with 679 Galactic OB stars. Interactive figures.">
+  <meta property="og:title" content="You're Gonna Need a Bigger Core">
+  <meta property="og:description" content="Calibrating convective core overshooting in massive stars with 679 Galactic OB stars.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/overshoot.png">
+  <link rel="icon" href="/assets/galaxy.png">
+  <script>
+    // same theme key as the main site, so the choice carries over
+    document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+
+<button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+  <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
+<header class="hero">
+  <div class="container">
+    <h1 class="title">You're Gonna Need a Bigger Core</h1>
+    <h2 class="subtitle">Calibrating Massive Star Models against Galactic OB-type Stars</h2>
+    <div class="venue">August 2026</div>
+
+    <div class="authors-grid">
+      <div class="author"><a href="/">Thibault Lechien</a><sup>1</sup></div>
+      <div class="author">Selma E. de Mink<sup>1</sup></div>
+      <div class="author">Stephen Justham<sup>1</sup></div>
+      <div class="author">Abel de Burgos<sup>2</sup></div>
+      <div class="author">Ruggero Valli<sup>1</sup></div>
+      <div class="author">Sergio Sim&oacute;n-D&iacute;az<sup>3,4</sup></div>
+    </div>
+    <div class="affiliations-grid">
+      <div><sup>1</sup>Max Planck Institute for Astrophysics</div>
+      <div><sup>2</sup>European Southern Observatory</div>
+      <div><sup>3</sup>Instituto de Astrof&iacute;sica de Canarias</div>
+      <div><sup>4</sup>Universidad de La Laguna</div>
+    </div>
+
+    <div class="links-bar">
+      <a href="https://arxiv.org/abs/2608.02540" class="btn-link" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/></svg>
+        Paper
+      </a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h3 class="section-title">Models vs observations</h3>
+    <p class="lead">A simulated population with standard overshooting (&alpha;<sub>ov</sub> = 0.15) barely populates the region past the main sequence. The observed IACOB stars do. Red: cooler than the terminal-age main sequence (TAMS).</p>
+  </div>
+  <div class="container wide">
+    <div class="figure-card">
+      <div class="figure-grid">
+        <div>
+          <div class="panel-title">Observed (IACOB)</div>
+          <div id="pop-obs" class="plot"></div>
+        </div>
+        <div>
+          <div class="panel-title">Simulated population</div>
+          <div class="plot-wrap">
+            <div id="pop-sim" class="plot"></div>
+            <div id="pop-clock" class="clock">t =  0.0 Myr</div>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="pop-play" class="btn-small active">&#9654; Play</button>
+        <div class="slider-wrap">
+          <input id="pop-time" type="range" min="0" max="20" step="0.01" value="0" aria-label="Simulation time [Myr]">
+          <div class="ticks" id="pop-ticks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <p class="punchline">This doesn't fit great. Let's update our stellar evolution models.</p>
+  </div>
+</section>
+
+<section class="alt-bg">
+  <div class="container">
+    <h3 class="section-title">Varying overshooting</h3>
+    <p class="lead">Each star's probability of being on the main sequence, and the likelihood of the whole sample, as a function of the overshooting length.</p>
+  </div>
+  <div class="container wide">
+    <div class="figure-card">
+      <div class="figure-grid wide-left">
+        <div id="sweep-hrd" class="plot"></div>
+        <div id="sweep-lik" class="plot"></div>
+      </div>
+      <div class="controls">
+        <span class="control-label">Overshooting value</span>
+        <span id="sweep-readout" class="readout">0.10</span>
+        <div class="slider-wrap">
+          <input id="sweep-alpha" type="range" min="0" max="41" step="any" value="0" aria-label="Overshooting">
+          <div class="ticks" id="sweep-ticks"></div>
+        </div>
+        <button id="sweep-best" class="btn-small">Best fit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h3 class="section-title">Comparison to other constraints, predictions, and models</h3>
+  </div>
+  <div class="container wide">
+    <div class="figure-card">
+      <div class="controls top">
+        <button class="btn-small active" data-group="tw">This work</button>
+        <button class="btn-small active" data-group="obs">Observations</button>
+        <button class="btn-small" data-group="sims">Convection simulations</button>
+        <button class="btn-small" data-group="codes">Stellar evolution codes</button>
+      </div>
+      <div id="constraints" class="plot tall"></div>
+      <p class="caption">
+        <span class="cite" data-c="eb">Eclipsing binaries: Claret &amp; Torres 2016, 2017, 2018, 2019; Higgins &amp; Vink 2019; Johnston et al. 2019; Tkachenko et al. 2020</span><br>
+        <span class="cite" data-c="astro">Asteroseismology: Moravveji et al. 2016; Noll et al. 2021; Anders &amp; Pedersen 2023; Lindsay et al. 2024; Vanrespaille et al. 2026</span><br>
+        <span class="cite" data-c="brott">Rotation drop: Brott et al. 2011</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    &copy; 2026 Thibault Lechien &middot; figures made with <a href="https://plotly.com/javascript/" target="_blank" rel="noopener">Plotly.js</a> &middot; page style after <a href="https://ritmps.github.io/chumps/" target="_blank" rel="noopener">OpenVolCap</a>
+  </div>
+</footer>
+
+<script src="plots.js"></script>
+</body>
+</html>
