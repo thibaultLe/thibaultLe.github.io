@@ -30,7 +30,7 @@
 
   function axis(p, title, extra) {
     return Object.assign({
-      title: { text: title, standoff: 6, font: { size: 15 } }, showline: true, linecolor: p.fg, linewidth: 1.5,
+      title: { text: title, standoff: 8, font: { size: 19 } }, showline: true, linecolor: p.fg, linewidth: 1.5,
       mirror: true, ticks: "outside", tickcolor: p.fg, gridcolor: p.grid, zeroline: false, color: p.fg,
     }, extra || {});
   }
@@ -42,8 +42,8 @@
   }
   function layout(p, extra) {
     return Object.assign({
-      font: { family: "Inter, sans-serif", size: 13, color: p.fg }, paper_bgcolor: p.bg, plot_bgcolor: p.bg,
-      margin: { l: 64, r: 14, t: 10, b: 54 }, showlegend: false, hovermode: "closest",
+      font: { family: "Inter, sans-serif", size: 16, color: p.fg }, paper_bgcolor: p.bg, plot_bgcolor: p.bg,
+      margin: { l: 78, r: 14, t: 10, b: 66 }, showlegend: false, hovermode: "closest",
       hoverlabel: { font: { family: "Inter, sans-serif" } },
     }, extra || {});
   }
@@ -96,13 +96,13 @@
       d.examples.forEach((e) => {
         tr.push({ x: e.T, y: e.L, mode: "lines", line: { color: p.track, width: 2.2, shape: "spline" }, opacity: 0.55, hoverinfo: "skip" });
         ann.push({ x: e.T[0], y: e.L[0], text: `${e.m} ${MSUN}`, showarrow: false, xanchor: "right", xshift: -4,
-          font: { size: 13, color: p.track } });
+          font: { size: 16, color: p.track } });
       });
       tr.push({ x: tamsT, y: tamsL, mode: "lines", line: { color: p.fg, width: 3.5, dash: "dash" }, hoverinfo: "skip" });
       let iTop = 0;
       tamsL.forEach((l, k) => { if (l <= Y[1] && tamsT[k] >= X[1] && l > tamsL[iTop]) iTop = k; });
       ann.push({ x: tamsT[iTop], y: tamsL[iTop], text: "<b>TAMS</b>", showarrow: false, xanchor: "left", xshift: 6,
-        font: { size: 13, color: p.fg } });
+        font: { size: 16, color: p.fg } });
       const s = starsAt(t, p);
       iStars = tr.length;
       tr.push({ type: "scattergl", mode: "markers", x: s.xs, y: s.ys, text: s.tx,
@@ -119,16 +119,16 @@
         model(d.ch_tracks, p.blue);
         d.ek_tracks.forEach((m) => {
           if (m.T[0] <= X[0] && m.L[0] >= Y[0]) ann.push({ x: m.T[0], y: m.L[0], text: `${m.m} ${MSUN}`, showarrow: false,
-            xanchor: "right", xshift: -4, font: { size: 12, color: p.track } });
+            xanchor: "right", xshift: -4, font: { size: 15, color: p.track } });
         });
         tr.push({ x: d.ek_tams.T, y: d.ek_tams.L, mode: "lines", line: { color: p.gold, width: 5, dash: "dash" }, hoverinfo: "skip" });
         tr.push({ x: d.ch_tams.T, y: d.ch_tams.L, mode: "lines", line: { color: p.blue, width: 5, dash: "dashdot" }, hoverinfo: "skip" });
         const top = (c) => c.L.reduce((b, l, k) => (l > c.L[b] ? k : b), 0);
         const ie = top(d.ek_tams), ic = top(d.ch_tams);
         ann.push({ x: d.ek_tams.T[ie], y: d.ek_tams.L[ie], text: "<b>Ekström+12</b>", showarrow: false, yanchor: "bottom",
-          xshift: 46, yshift: 14, font: { size: 14, color: p.gold }, bgcolor: p.labelBg, borderpad: 3 });
+          xshift: 46, yshift: 14, font: { size: 17, color: p.gold }, bgcolor: p.labelBg, borderpad: 3 });
         ann.push({ x: d.ch_tams.T[ic], y: d.ch_tams.L[ic], text: "<b>Choi+16</b>", showarrow: false, yanchor: "bottom",
-          xshift: -46, yshift: 4, font: { size: 14, color: p.blue }, bgcolor: p.labelBg, borderpad: 3 });
+          xshift: -46, yshift: 4, font: { size: 17, color: p.blue }, bgcolor: p.labelBg, borderpad: 3 });
       }
       tr.push({ type: "scattergl", mode: "markers", x: d.iacob.T, y: d.iacob.L,
         marker: { size: 6, opacity: 0.9, color: d.iacob.red.map((r) => (r && show ? p.red : p.star)) },
@@ -161,10 +161,10 @@
     playBtn.addEventListener("click", () => { touched = true; if (playing) stop(); else play(false); });
     slider.max = d.t_end_myr;
     slider.addEventListener("input", () => { touched = true; stop(); t = +slider.value; drawStars(); });
-    // autoplay from t = 0 whenever the simulated panel comes fully into view (until the user takes over)
+    // autoplay (once) from t = 0 when the simulated panel comes fully into view
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.intersectionRatio >= 0.98 && !touched) play(true); });
+        entries.forEach((e) => { if (e.intersectionRatio >= 0.98 && !touched) { touched = true; play(true); } });
       }, { threshold: [0.98] }).observe(simDiv);
     }
     setTicks(document.getElementById("pop-ticks"), [0, 5, 10, 15, 20].map((v) => [v / d.t_end_myr, v === 20 ? "20 Myr" : `${v}`]));
@@ -227,10 +227,10 @@
       tr.push({ type: "scattergl", mode: "markers", x: sT, y: sL,
         marker: { size: 7.5, color: pFor(i), cmin: 0, cmax: 1, opacity: 0.95,
           colorscale: [[0, p.cmap[0]], [0.5, p.cmap[1]], [1, p.cmap[2]]],
-          colorbar: { title: { text: "Probability (MS)", side: "right", font: { color: p.fg } }, tickfont: { color: p.fg },
+          colorbar: { title: { text: "Probability (MS)", side: "right", font: { color: p.fg, size: 17 } }, tickfont: { color: p.fg, size: 15 },
             thickness: 12, len: 0.9, outlinewidth: 0, tickvals: [0, 0.5, 1] } },
         hovertemplate: "P(MS) = %{marker.color:.2f}<extra></extra>" });
-      return { data: tr, layout: layout(p, { xaxis: teffAxis(p, X), yaxis: axis(p, `Luminosity [log L/L<sub>${SUN}</sub>]`, { range: Y, dtick: 0.5 }), margin: { l: 64, r: 6, t: 10, b: 54 } }) };
+      return { data: tr, layout: layout(p, { xaxis: teffAxis(p, X), yaxis: axis(p, `Luminosity [log L/L<sub>${SUN}</sub>]`, { range: Y, dtick: 0.5 }), margin: { l: 78, r: 6, t: 10, b: 66 } }) };
     }
     function likFigure(p, i) {
       return {
@@ -244,8 +244,8 @@
           xaxis: axis(p, "Overshooting value α<sub>ov</sub>", { range: [0.09, 0.51], dtick: 0.1 }),
           yaxis: axis(p, "Likelihood [log<sub>10</sub>(L / L<sub>max</sub>)]", { range: [yMin, 1.5], dtick: 5 }),
           shapes: [{ type: "rect", xref: "x", yref: "paper", x0: d.alpha_lo, x1: d.alpha_hi, y0: 0, y1: 1, fillcolor: p.sigma, line: { width: 0 } }],
-          annotations: [{ x: d.alpha_best, y: 1, yref: "paper", yanchor: "bottom", text: "best fit", showarrow: false, font: { color: p.gold, size: 13 } }],
-          margin: { l: 64, r: 14, t: 24, b: 54 },
+          annotations: [{ x: d.alpha_best, y: 1, yref: "paper", yanchor: "bottom", text: "best fit", showarrow: false, font: { color: p.gold, size: 16 } }],
+          margin: { l: 78, r: 14, t: 24, b: 66 },
         }),
       };
     }
@@ -260,7 +260,7 @@
       readout.textContent = a.toFixed(2);
     }
     slider.max = n - 1;
-    // autoplay: scan through all alpha values, then settle on the best fit, whenever the HRD comes fully into view
+    // autoplay (once): scan through all alpha values, then settle on the best fit, when the HRD comes fully into view
     const SCAN_SECONDS = 7, SETTLE_SECONDS = 1.5;
     const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x));
     let scanning = false, t0 = null, touched = false;
@@ -283,7 +283,7 @@
     }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.intersectionRatio >= 0.98 && !touched) scan(); });
+        entries.forEach((e) => { if (e.intersectionRatio >= 0.98 && !touched) { touched = true; scan(); } });
       }, { threshold: [0.98] }).observe(hrdDiv);
     }
     slider.addEventListener("input", () => { touched = true; stopScan(); show(+slider.value); });
@@ -304,9 +304,12 @@
     const on = { obs: true, tw: true, sims: false, codes: false };
     // observations are revealed in order of mass: eclipsing binaries, then asteroseismology, then the rotation drop
     const KINDS = ["eb", "astro", "brott"];
-    const order = {}, shown = {};
-    KINDS.forEach((k) => { order[k] = d[k].M.map((_, j) => j).sort((a, b) => d[k].M[a] - d[k].M[b]); shown[k] = 0; });
-    const visible = (k) => order[k].slice(0, shown[k]);
+    const FADE = 450; // ms for a point to fade in
+    const order = {}, appear = {};
+    KINDS.forEach((k) => { order[k] = d[k].M.map((_, j) => j).sort((a, b) => d[k].M[a] - d[k].M[b]); appear[k] = order[k].map(() => -Infinity); });
+    let now = 0;
+    const visible = (k) => order[k].filter((j) => now >= appear[k][j]);
+    const alphaOf = (k, j) => Math.max(0, Math.min(1, (now - appear[k][j]) / FADE));
     const pick = (arr, idx) => idx.map((j) => arr[j]);
     const lg = Math.log10;
     const self = this;
@@ -339,13 +342,22 @@
       bandPair(tw.lo, tw.hi, "rgba(44,160,44,0.25)");
 
       // observations
-      const pts = (k, name, color, size) => { const v = visible(k), q0 = d[k], q = {};
-        ["M", "a", "xlo", "xhi", "ylo", "yhi"].forEach((f) => { q[f] = pick(q0[f], v); });
-        add("obs", {
-        x: q.M, y: q.a, mode: "markers", name, legendrank: 10, marker: { color, size, line: { color: p.bg, width: 0.6 } },
-        error_x: { type: "data", symmetric: false, array: q.xhi, arrayminus: q.xlo, color, thickness: 1.2, width: 0 },
-        error_y: { type: "data", symmetric: false, array: q.yhi, arrayminus: q.ylo, color, thickness: 1.2, width: 0 },
-        hovertemplate: hov(name) }); };
+      // points are grouped by how far they have faded in (one trace per opacity step)
+      const pts = (k, name, color, size) => {
+        if (!on.obs) return;
+        tr.push({ x: [null], y: [null], mode: "markers", name, legendrank: 10, marker: { color, size }, hoverinfo: "skip" });
+        const groups = new Map();
+        visible(k).forEach((j) => { const a = Math.ceil(alphaOf(k, j) * 10) / 10; if (!groups.has(a)) groups.set(a, []); groups.get(a).push(j); });
+        groups.forEach((v, a) => {
+          const q0 = d[k], q = {};
+          ["M", "a", "xlo", "xhi", "ylo", "yhi"].forEach((f) => { q[f] = pick(q0[f], v); });
+          tr.push({
+            x: q.M, y: q.a, mode: "markers", name, showlegend: false, opacity: a, marker: { color, size, line: { color: p.bg, width: 0.6 } },
+            error_x: { type: "data", symmetric: false, array: q.xhi, arrayminus: q.xlo, color, thickness: 1.2, width: 0 },
+            error_y: { type: "data", symmetric: false, array: q.yhi, arrayminus: q.ylo, color, thickness: 1.2, width: 0 },
+            hovertemplate: hov(name) });
+        });
+      };
       pts("eb", "Eclipsing binaries", d.colors.eb, 8);
       pts("astro", "Asteroseismology", d.colors.astro, 8);
       pts("brott", "Rotation drop", d.colors.brott, 11);
@@ -360,7 +372,7 @@
       const labels = (list, group) => {
         if (!on[group]) return;
         list.forEach((l) => {
-          const a = { text: `<b>${l.text.replace(/\n/g, "<br>")}</b>`, font: { color: l.color, size: 13 }, xref: "x", yref: "y",
+          const a = { text: `<b>${l.text.replace(/\n/g, "<br>")}</b>`, font: { color: l.color, size: 16 }, xref: "x", yref: "y",
             x: lg(l.xy[0]), y: l.xy[1] };
           if (l.xytext && l.xytext[0] !== null) {
             Object.assign(a, { ax: lg(l.xytext[0]), ay: l.xytext[1], axref: "x", ayref: "y",
@@ -378,7 +390,7 @@
           const c = d.sims[2 * k].color;
           ann.push({ xref: "paper", yref: "paper", x: 0.01 + k * 0.17, y: 0.785, xanchor: "left", yanchor: "top", showarrow: false,
             text: `<b>${s.title}</b><br><span style="color:${c}">━━</span> ${s.line}`, align: "left",
-            bgcolor: p.labelBg, bordercolor: p.grid, borderwidth: 1, borderpad: 5, font: { size: 13, color: p.fg } });
+            bgcolor: p.labelBg, bordercolor: p.grid, borderwidth: 1, borderpad: 5, font: { size: 16, color: p.fg } });
         });
       }
 
@@ -392,47 +404,44 @@
         data: tr,
         layout: layout(p, {
           showlegend: true,
-          legend: { orientation: "h", x: 0.5, xanchor: "center", y: -0.11, font: { size: 13 }, bgcolor: "rgba(0,0,0,0)" },
+          legend: { orientation: "h", x: 0.5, xanchor: "center", y: -0.14, font: { size: 16 }, bgcolor: "rgba(0,0,0,0)" },
           xaxis: axis(p, `Mass [M<sub>${SUN}</sub>]`, { type: "log", range: [0, lg(60)], tickvals: xTicks, ticktext: xTicks.map(String), anchor: "y" }),
           yaxis: axis(p, "Overshoot α<sub>ov</sub>", { range: [0, 0.5], dtick: 0.1, domain: [0, 0.8] }),
           yaxis2: { domain: [0.83, 1], range: [0, hMax * 1.05], showticklabels: false, showgrid: false, zeroline: false, showline: true, linecolor: p.fg,
             linewidth: 1.5, mirror: true, ticks: "", rangemode: "tozero" },
           annotations: ann,
-          margin: { l: 64, r: 14, t: 6, b: 90 },
+          margin: { l: 78, r: 14, t: 6, b: 90 },
         }),
       };
     }
-    // autoplay: reveal the observations whenever the figure comes fully into view
+    // autoplay (once): the observations fade in when the figure comes into view
     const PHASES = [["eb", 2.5], [null, 0.6], ["astro", 3.0], [null, 0.6], ["brott", 0.4]];
-    let revealing = false, t0 = null, touched = false;
-    const showAll = () => KINDS.forEach((k) => { shown[k] = order[k].length; });
-    function stepReveal(ts) {
+    let revealing = false, touched = false, tEnd = 0;
+    const showAll = () => { revealing = false; KINDS.forEach((k) => { appear[k] = order[k].map(() => -Infinity); }); };
+    function stepReveal() {
       if (!revealing) return;
-      if (t0 === null) t0 = ts;
-      let el = (ts - t0) / 1000, changed = false;
-      for (const [k, dur] of PHASES) {
-        const frac = Math.max(0, Math.min(1, el / dur));
-        if (k) { const c = Math.round(frac * order[k].length); if (c !== shown[k]) { shown[k] = c; changed = true; } }
-        el -= dur;
-      }
-      if (changed) self.render();
-      if (el >= 0) revealing = false; else requestAnimationFrame(stepReveal);
+      now = performance.now();
+      self.render();
+      if (now > tEnd + FADE) revealing = false; else requestAnimationFrame(stepReveal);
     }
     function reveal() {
-      if (revealing) return;
-      KINDS.forEach((k) => { shown[k] = 0; });
-      revealing = true; t0 = null;
-      self.render();
+      let t = performance.now();
+      for (const [k, dur] of PHASES) {
+        if (k) order[k].forEach((j, r) => { appear[k][j] = t + (r / order[k].length) * dur * 1000; });
+        t += dur * 1000;
+      }
+      tEnd = t; revealing = true;
       requestAnimationFrame(stepReveal);
     }
     if ("IntersectionObserver" in window) {
+      KINDS.forEach((k) => { appear[k] = order[k].map(() => Infinity); }); // hidden until revealed
       new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.intersectionRatio >= 0.9 && !touched) reveal(); });
+        entries.forEach((e) => { if (e.intersectionRatio >= 0.9 && !touched) { touched = true; reveal(); } });
       }, { threshold: [0.9] }).observe(div);
-    } else showAll();
+    }
     document.querySelectorAll("[data-group]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (!touched) { touched = true; revealing = false; showAll(); }
+        if (revealing || !touched) { touched = true; showAll(); }
         on[btn.dataset.group] = !on[btn.dataset.group];
         btn.classList.toggle("active", on[btn.dataset.group]);
         self.render();

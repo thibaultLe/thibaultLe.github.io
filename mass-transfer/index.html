@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary stars take what they get: Evidence for Efficient Mass Transfer from Stripped Stars with Rapidly Rotating Companions | Thibault Lechien</title>
+  <meta name="description" content="How much of the transferred mass did the Be stars in 16 Be+sdOB binaries accrete? Interactive figures.">
+  <meta property="og:title" content="Binary stars take what they get">
+  <meta property="og:description" content="Evidence for efficient mass transfer from stripped stars with rapidly rotating companions.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/assets/demink.png">
+  <link rel="icon" href="/assets/galaxy.png">
+  <script>
+    // same theme key as the main site, so the choice carries over
+    document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+
+<a href="/" class="back-link">&larr; Thibault Lechien</a>
+<button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+  <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
+<header class="hero">
+  <div class="container">
+    <h1 class="title">Binary stars take what they get</h1>
+    <h2 class="subtitle">Evidence for Efficient Mass Transfer from Stripped Stars with Rapidly Rotating Companions</h2>
+    <div class="venue">May 2025</div>
+
+    <div class="authors-grid four">
+      <div class="author"><a href="/">Thibault Lechien</a><sup>1</sup></div>
+      <div class="author">Selma E. de Mink<sup>1</sup></div>
+      <div class="author">Ruggero Valli<sup>1</sup></div>
+      <div class="author">Amanda C. Rubio<sup>1,2,3</sup></div>
+      <div class="author">Lieke A. C. van Son<sup>4,5</sup></div>
+      <div class="author">Robert Klement<sup>3</sup></div>
+      <div class="author">Harim Jin<sup>6</sup></div>
+      <div class="author">Onno Pols<sup>7</sup></div>
+    </div>
+    <div class="affiliations-grid">
+      <div><sup>1</sup>Max Planck Institute for Astrophysics</div>
+      <div><sup>2</sup>Universidade de S&atilde;o Paulo</div>
+      <div><sup>3</sup>European Southern Observatory</div>
+      <div><sup>4</sup>Center for Computational Astrophysics, Flatiron Institute</div>
+      <div><sup>5</sup>Princeton University</div>
+      <div><sup>6</sup>Argelander-Institut f&uuml;r Astronomie, Bonn</div>
+      <div><sup>7</sup>Radboud University Nijmegen</div>
+    </div>
+
+    <div class="links-bar">
+      <a href="https://arxiv.org/abs/2505.14780" class="btn-link" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/></svg>
+        Paper
+      </a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h3 class="section-title">How much mass can stars accrete?</h3>
+    <p class="lead">The sdOB star is the stripped helium core of the donor, which tells us the donor's initial mass. The donor must have started out heavier than its companion, which sets a minimum on the fraction of mass accreted, &beta;.</p>
+  </div>
+  <div class="container wide">
+    <div class="figure-card">
+      <div class="controls top">
+        <label class="check">System
+          <select id="cartoon-system" class="select"></select>
+        </label>
+      </div>
+      <svg id="cartoon" class="cartoon" viewBox="0 0 900 640" role="img" aria-label="Origin of the selected Be+sdOB binary for the chosen accretion efficiency"></svg>
+      <div class="controls">
+        <span class="control-label">Fraction accreted &beta;</span>
+        <span id="cartoon-readout" class="readout">1.00</span>
+        <div class="slider-wrap">
+          <input id="cartoon-beta" type="range" min="0" max="1" step="any" value="1" aria-label="Fraction of mass accreted">
+          <div class="ticks" id="cartoon-ticks"></div>
+        </div>
+        <button id="cartoon-min" class="btn-small">Minimum &beta;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt-bg">
+  <div class="container">
+    <h3 class="section-title">16 Be+sdOB binaries</h3>
+    <p class="lead">Present-day masses of the Be star and its stripped companion. The background shows the minimum &beta; needed to explain a system at that position. The hatched region would need &beta; &gt; 1.</p>
+  </div>
+  <div class="container wide">
+    <div class="figure-card">
+      <div class="controls top">
+        <button class="btn-small active" data-relation="best">Best guess</button>
+        <button class="btn-small" data-relation="cons">Strict lower limit</button>
+      </div>
+      <div id="sample" class="plot square"></div>
+    </div>
+  </div>
+  <div class="container">
+    <p class="punchline">Half of the systems need &beta; &gt; 0.5. Mass transfer was mostly conservative.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h3 class="section-title">Comparison to models</h3>
+    <p class="lead">Allowed range of &beta; for each system, against predictions from rotationally limited and thermally limited accretion.</p>
+  </div>
+  <div class="container wide">
+    <div class="figure-card">
+      <div class="controls top">
+        <button class="btn-small active" data-layer="sig">1&sigma; range</button>
+        <button class="btn-small active" data-layer="best">Best guess</button>
+        <button class="btn-small active" data-layer="models">Models</button>
+      </div>
+      <div id="ranges" class="plot tall"></div>
+      <p class="caption">
+        <span class="cite" data-c="rot">Rotationally limited: POSYDON (Fragos et al. 2023; Andrews et al. 2024), early Case B, primaries &lt; 10 M<sub>&#9737;</sub></span><br>
+        <span class="cite" data-c="th">Thermally limited: Schneider et al. 2015 (binary_c), 5 M<sub>&#9737;</sub> primary</span><br>
+        Masses: Peters et al. 2008, 2013; Mourard et al. 2015; Chojnowski et al. 2018; Klement et al. 2022, 2024, 2025; Wang et al. 2023
+      </p>
+    </div>
+  </div>
+  <div class="container">
+    <p class="punchline">The rotationally limited model is inconsistent with the observed constraints!</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    &copy; 2026 Thibault Lechien &middot; figures made with <a href="https://plotly.com/javascript/" target="_blank" rel="noopener">Plotly.js</a> &middot; page style after <a href="https://ritmps.github.io/chumps/" target="_blank" rel="noopener">OpenVolCap</a>
+  </div>
+</footer>
+
+<script src="plots.js"></script>
+</body>
+</html>
