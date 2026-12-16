@@ -195,3 +195,9 @@ footer { text-align: center; padding: 2.5rem 0; font-size: 0.85rem; color: var(-
 .cartoon .good { fill: #2ca02c; }
 .plot.square { height: 600px; max-width: 700px; margin: 0 auto; }
 @media (max-width: 800px) { .plot.square { height: 520px; } }
+
+/* minimum-beta marker on the cartoon slider */
+.slider-wrap .minmark { position: absolute; top: -0.55rem; height: 1.95rem; width: 0; pointer-events: none; transform: translateX(-1px); margin-left: 8px; }
+.slider-wrap .minmark { left: 0; }
+.slider-wrap .minmark::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px dashed #e4572e; }
+.slider-wrap .minmark span { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); font-size: 0.72rem; font-weight: 600; color: #e4572e; white-space: nowrap; line-height: 1; padding-bottom: 1px; }

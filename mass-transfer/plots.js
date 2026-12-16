@@ -118,11 +118,13 @@
       return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w || 2.5}"/>` +
         `<polygon points="${x2},${y2} ${p1[0]},${p1[1]} ${p2[0]},${p2[1]}" fill="${color}"/>`;
     }
+    const minmark = document.getElementById("cartoon-minmark");
     function draw() {
       const p = P(), s = systems[sys];
       const dM = s.m_sd_init - s.m_sd, acc = beta * dM, lost = dM - acc;
       const ma0 = s.m_be - acc, md0 = s.m_sd_init, q = ma0 / md0;
       const bmin = clamp((s.m_be - md0) / dM, 0, 1);
+      minmark.style.left = `${bmin * 100}%`;
       const tooHeavy = ma0 > md0 + 1e-9, unstable = q < 0.25;
       const ok = !tooHeavy && !unstable;
       let o = "";
