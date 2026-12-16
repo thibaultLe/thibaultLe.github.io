@@ -139,11 +139,17 @@
       // birth
       o += `<circle cx="${XD}" cy="${YB}" r="${R(md0)}" fill="${p.star}"/>`;
       o += `<text x="${XD}" y="${YB + R(md0) + 24}" text-anchor="middle" font-size="20">${fmt(md0)}</text>`;
-      o += `<circle cx="${XA}" cy="${YB}" r="${R(Math.max(ma0, 0.05))}" fill="${p.star}" stroke="${tooHeavy ? p.bad : p.starEdge}" stroke-width="${tooHeavy ? 4 : 2}"${tooHeavy ? ' stroke-dasharray="7 5"' : ""}/>`;
+      const rA = R(Math.max(ma0, 0.05));
+      o += `<circle cx="${XA}" cy="${YB}" r="${rA}" fill="${p.star}" stroke="${p.starEdge}" stroke-width="2"/>`;
+      if (tooHeavy) { // red cross through the impossible companion
+        const c = rA * 0.95;
+        o += `<line x1="${XA - c}" y1="${YB - c}" x2="${XA + c}" y2="${YB + c}" stroke="${p.bad}" stroke-width="7" stroke-linecap="round"/>`;
+        o += `<line x1="${XA - c}" y1="${YB + c}" x2="${XA + c}" y2="${YB - c}" stroke="${p.bad}" stroke-width="7" stroke-linecap="round"/>`;
+      }
       o += `<text x="${XA}" y="${YB + R(Math.max(ma0, 0.05)) + 24}" text-anchor="middle" font-size="20"${tooHeavy ? ` fill="${p.bad}"` : ""}>${fmt(ma0)}</text>`;
       o += `<text x="${(XD + XA) / 2}" y="${YB + 6}" text-anchor="middle" font-size="19" class="${ok ? "muted" : "bad"}">q = ${q.toFixed(2)}</text>`;
       // mass transfer: the donor overflows its Roche lobe through L1 onto the accretor (shown halfway through)
-      const mdM = md0 - dM / 2, maM = Math.max(ma0 + acc / 2, 0.05), rd = R(mdM), ra = R(maM), rl = ra + 16;
+      const maM = Math.max(ma0 + acc / 2, 0.05), rd = 1.25 * R(md0), ra = R(maM), rl = ra + 16;
       const lobe = (x0, r, tip, fill, stroke) => {
         const D = tip - x0, sg = Math.sign(D);
         return `<path d="M ${tip} ${YM} C ${x0 + 0.55 * D} ${YM - 0.3 * r}, ${x0 + 0.45 * sg * r} ${YM - r}, ${x0} ${YM - r} ` +
@@ -177,7 +183,6 @@
       o += `<circle cx="${XA}" cy="${YT}" r="${rb}" fill="${p.star}"/>`;
       o += `<path d="M ${XA - rb * 1.7} ${YT} A ${rb * 1.7} ${rb * 0.28} 0 0 0 ${XA + rb * 1.7} ${YT} A ${rb * 1.7} ${rb * 0.16} 0 0 1 ${XA - rb * 1.7} ${YT} Z" fill="${p.disk}"/>`;
       o += `<text x="${XA}" y="${YT + rb + 26}" text-anchor="middle" font-size="20">Be ${fmt(s.m_be)}</text>`;
-      o += `<text x="860" y="${YT + 6}" text-anchor="end" font-size="19" class="muted">minimum β = ${bmin.toFixed(2)}</text>`;
       svg.innerHTML = o;
       readout.textContent = beta.toFixed(2);
       slider.value = beta;
@@ -214,15 +219,21 @@
     const X = [0.2, 2.0], Y = [2, 18];
     const order = d.systems.map((_, k) => k).sort((a, b) => d.systems[a].m_sd - d.systems[b].m_sd);
     let rel = "best";
-    const fader = new Fader(order.length, 500);
+    const fader = new Fader(order.length, 300);
+    const grids = {};
+    function grid(key) {
+      if (grids[key]) return grids[key];
+      const r = REL[key], xs = [], ys = [], z = [];
+      for (let x = X[0]; x <= X[1] + 1e-9; x += 0.01) xs.push(+x.toFixed(3));
+      for (let y = Y[0]; y <= Y[1] + 1e-9; y += 0.05) ys.push(+y.toFixed(3));
+      ys.forEach((y) => z.push(xs.map((x) => clamp(betaMin(r, x, y), 0, 1))));
+      return (grids[key] = { xs, ys, z });
+    }
     const self = this;
     const LABELS = { "HR 2142": [-70, 25], "κ Aps": [-40, -45], "HR 6819": [25, -90], "Φ Persei": [15, 70] };
 
     function figure(p) {
-      const r = REL[rel], xs = [], ys = [], z = [];
-      for (let x = X[0]; x <= X[1] + 1e-9; x += 0.01) xs.push(+x.toFixed(3));
-      for (let y = Y[0]; y <= Y[1] + 1e-9; y += 0.05) ys.push(+y.toFixed(3));
-      ys.forEach((y) => z.push(xs.map((x) => clamp(betaMin(r, x, y), 0, 1))));
+      const r = REL[rel], { xs, ys, z } = grid(rel);
       const tr = [{
         type: "heatmap", x: xs, y: ys, z, zmin: 0, zmax: 1, colorscale: "Viridis", zsmooth: "best",
         colorbar: { title: { text: "Minimum fraction accreted (β)", side: "right", font: { color: p.fg, size: 17 } }, tickfont: { color: p.fg, size: 15 },
@@ -277,7 +288,7 @@
     if (whenVisible(div, 0.9, () => {
       if (touched) return;
       touched = true;
-      fader.schedule(order, performance.now(), 3000);
+      fader.schedule(order, performance.now(), 1200);
       fader.run(() => self.render());
     })) fader.hideAll();
     document.querySelectorAll("[data-relation]").forEach((btn) => btn.addEventListener("click", () => {
@@ -295,7 +306,7 @@
     const sys = d.systems.slice().sort((a, b) => (1 - b.beta_min) - (1 - a.beta_min));
     const n = sys.length, NB = 200, bx = [...Array(NB).keys()].map((k) => (k + 0.5) / NB);
     const on = { sig: true, best: true, models: true };
-    const fader = new Fader(n + 1, 450); // rows 0..n-1, then the model histograms (key n)
+    const fader = new Fader(n + 1, 300); // rows 0..n-1, then the model histograms (key n)
     const self = this;
 
     function figure(p) {
@@ -351,8 +362,8 @@
       if (touched) return;
       touched = true;
       const t = performance.now();
-      fader.schedule(sys.map((_, i) => n - 1 - i), t, 3000);
-      fader.schedule([n], t + 3600, 0);
+      fader.schedule(sys.map((_, i) => n - 1 - i), t, 1200);
+      fader.schedule([n], t + 1500, 0);
       fader.run(() => self.render());
     })) fader.hideAll();
     document.querySelectorAll("[data-layer]").forEach((btn) => btn.addEventListener("click", () => {

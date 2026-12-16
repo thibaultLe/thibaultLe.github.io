@@ -114,8 +114,8 @@ h3.section-title {
 .figure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .figure-grid.wide-left { grid-template-columns: 1.3fr 1fr; }
 .panel-title { font-family: var(--font-header); font-weight: 600; font-size: 1.1rem; text-align: center; }
-.plot { width: 100%; height: 520px; }
-.plot.tall { height: 640px; }
+.plot { width: 100%; height: 440px; }
+.plot.tall { height: 540px; }
 .plot-wrap { position: relative; }
 .clock {
   position: absolute; top: 18px; left: 82px; z-index: 5; pointer-events: none;
@@ -188,10 +188,10 @@ footer { text-align: center; padding: 2.5rem 0; font-size: 0.85rem; color: var(-
   border-radius: 6px; padding: 0.25rem 0.5rem;
 }
 .controls.top .check { padding-bottom: 0; }
-.cartoon { display: block; width: 100%; height: auto; max-height: 640px; font-family: var(--font-body); }
+.cartoon { display: block; width: 100%; height: auto; max-height: 500px; font-family: var(--font-body); }
 .cartoon text { fill: var(--text); }
 .cartoon .muted { fill: var(--text-2); }
 .cartoon .bad { fill: #ff4d4d; }
 .cartoon .good { fill: #2ca02c; }
-.plot.square { height: 760px; max-width: 860px; margin: 0 auto; }
+.plot.square { height: 600px; max-width: 700px; margin: 0 auto; }
 @media (max-width: 800px) { .plot.square { height: 520px; } }
