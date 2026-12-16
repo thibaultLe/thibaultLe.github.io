@@ -122,7 +122,8 @@ details.more[open] summary::before { content: "\2212 "; }
 /* LinkedIn-style organisation logos: real logo from /assets/logos/<org>.png when present, otherwise a brand-coloured monogram */
 .logo { position: relative; width: 48px; height: 48px; border-radius: 10px; background: var(--c); display: grid; place-items: center; overflow: hidden; }
 .logo b { color: #fff; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.02em; }
-.logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6px; background: var(--c); }
+.logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #111830; }
+[data-theme="dark"] .logo:has(img) { box-shadow: 0 0 0 1px var(--border); }
 .timeline .when { display: inline-block; margin: 0.1rem 0; }
 .timeline.edu + h3.sub { margin-top: 1.4rem; }
 
@@ -132,3 +133,4 @@ details.more[open] summary::before { content: "\2212 "; }
 .talklist .ttag { font-style: normal; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0.05rem 0.45rem; margin-left: 0.4rem; vertical-align: 0.1em; }
 .talklist .tvid { font-size: 0.8rem; font-weight: 600; color: #0b1020; background: var(--accent); border-radius: 999px; padding: 0.1rem 0.55rem; margin-left: 0.4rem; text-decoration: none; vertical-align: 0.1em; white-space: nowrap; }
 .talklist .tvid:hover { opacity: 0.85; color: #0b1020; }
+.logo img[src*="nasa"] { background: #111830; object-fit: contain; padding: 5px; }
