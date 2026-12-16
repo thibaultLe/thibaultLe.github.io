@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header animation options</title>
+  <link rel="icon" href="/assets/galaxy.png">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fff; --bg2: #f6f7fb; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --accent: #4f46e5; }
+    [data-theme="dark"] { --bg: #0b1020; --bg2: #0f1528; --text: #f2f4f8; --muted: #a8b0c0; --border: #232b45; --accent: #8b93ff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font: 16px/1.6 Inter, sans-serif; }
+    .page { max-width: 980px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    .page > h1 { font-size: 1.1rem; color: var(--muted); font-weight: 500; margin-bottom: 0.5rem; }
+    .option { border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-top: 2rem; background: var(--bg2); }
+    .option h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.3rem; }
+    .option .why { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.5rem; max-width: 720px; }
+    /* a normal homepage header: visual on the left, name on the right */
+    .header { display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; }
+    .visual { position: relative; width: 380px; height: 250px; flex: 0 0 auto; }
+    .visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .photo { position: absolute; width: 170px; height: 170px; border-radius: 50%; object-fit: cover; object-position: 60% 28%;
+             left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .who h3 { font-family: Montserrat, sans-serif; font-weight: 800; font-size: 2.2rem; letter-spacing: -0.03em; line-height: 1.1; }
+    .who p { color: var(--muted); margin-top: 0.3rem; }
+    .who .links { display: flex; gap: 1rem; margin-top: 0.8rem; font-size: 0.92rem; }
+    .who .links a { color: var(--accent); text-decoration: none; }
+    .hrd-wrap { display: flex; align-items: center; gap: 1rem; }
+    .hrd-wrap .photo { position: static; transform: none; flex: 0 0 auto; }
+    .hrd { width: 190px; height: 170px; }
+    .hrd-cap { font-size: 0.75rem; color: var(--muted); text-align: center; }
+    .toggle { position: fixed; top: 1rem; right: 1rem; background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+              border-radius: 50%; width: 2.4rem; height: 2.4rem; cursor: pointer; }
+    @media (max-width: 700px) { .visual { width: 100%; max-width: 380px; } }
+  </style>
+</head>
+<body>
+<button class="toggle" id="toggle" aria-label="Toggle dark mode">&#9680;</button>
+<div class="page">
+  <h1>Header animation options (hover over each to interact)</h1>
+
+  <section class="option">
+    <h2>Option 1: accretion</h2>
+    <p class="why">On load, a companion star overflows and streams mass onto your photo through an accretion disk. The photo fades in as it "accretes". The donor ends as a small, blue stripped star that keeps orbiting. Hover to replay. (Binary stars take what they get.)</p>
+    <div class="header">
+      <div class="visual" id="v1"><canvas class="back"></canvas><img class="photo" src="/assets/IMG_1624.jpg" alt="Thibault Lechien"><canvas class="front"></canvas></div>
+      <div class="who"><h3>Thibault Lechien</h3><p>PhD student, Max Planck Institute for Astrophysics</p>
+        <div class="links"><a href="#">CV</a><a href="#">Email</a><a href="#">Scholar</a><a href="#">ORCID</a></div></div>
+    </div>
+  </section>
+
+  <section class="option">
+    <h2>Option 2: binary companion</h2>
+    <p class="why">The quietest one. A small companion star orbits your photo on an inclined orbit, passing behind and in front of it. Hover to show the two Roche lobes.</p>
+    <div class="header">
+      <div class="visual" id="v2"><canvas class="back"></canvas><img class="photo" src="/assets/IMG_1624.jpg" alt="Thibault Lechien"><canvas class="front"></canvas></div>
+      <div class="who"><h3>Thibault Lechien</h3><p>PhD student, Max Planck Institute for Astrophysics</p>
+        <div class="links"><a href="#">CV</a><a href="#">Email</a><a href="#">Scholar</a><a href="#">ORCID</a></div></div>
+    </div>
+  </section>
+
+  <section class="option">
+    <h2>Option 3: HR diagram</h2>
+    <p class="why">A small HR diagram of the real IACOB sample next to your photo. A 20 M<sub>&#9737;</sub> track draws itself, the terminal-age main sequence appears, and the stars beyond it light up red: your overshooting result in one glance. Hover to replay.</p>
+    <div class="header">
+      <div class="hrd-wrap" id="v3"><img class="photo" src="/assets/IMG_1624.jpg" alt="Thibault Lechien">
+        <div><canvas class="hrd"></canvas><div class="hrd-cap">679 Galactic OB stars</div></div></div>
+      <div class="who"><h3>Thibault Lechien</h3><p>PhD student, Max Planck Institute for Astrophysics</p>
+        <div class="links"><a href="#">CV</a><a href="#">Email</a><a href="#">Scholar</a><a href="#">ORCID</a></div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const HRD = {"T":[19360,37600,27134,40900,18510,25823,31045,38100,39200,25237,28072,16753,21696,35700,22570,42200,37800,27551,36900,23348,21025,48700,23957,18653,17783,37700,31628,36300,39400,24452,25797,38100,37600,34100,16540,31524,26029,32400,20314,39900,25033,38700,25991,31100,19647,32548,39800,41800,23386,27432,40400,32329,19877,24464,37900,26515,26543,24621,23157,26108,37300,33258,32200,19849,34800,39200,35600,33928,28039,22451,25904,15857,26992,23614,26652,25753,30808,30965,35100,36700,20530,24411,38300,32100,34122,21390,36600,31900,42000,41200,22717,27300,20348,35100,28066,22051,38800,36200,20599,28862,24873,26479,40700,43400,24943,25627,27084,28347,16231,34862,40900,26696,33100,39600,28421,33100,25994,14163,24668,38800,30962,35400,28209,31597,36100,27841,30105,39000,38000,25620,21419,35100,21053,32422,41600,28663,43000,34050,23584,34867,37000,35900,36000,37700,36900,29495,34100,22722,37500,39100,37700,14047,35300,18163,25030,28131,23670,40800,39700,34900,36000,23625,28041,35000,35300,37600,33700,28090,17468,28681,17626,19418,24226,36000,37700,34903,37800,16735,25265,35800,26372,27791,34903,22878,27500,38400,37800,28730,18563,31802,35000,26322,35300,22961,21812,36000,29456,36600,19751,30960,39500,38900,39200,35900,22135,35100,37200,15909,32400,38800,37900,23104,38800,25101,33700,36100,24844,39800,31976,27148,28152,22719,27595,27114,29667,14047,34808,33100,31256,35900,37200,23478,24459,34900,29540,35900,31600,25629,28409,38100,31962,31925,28558,25522,35600,28390,37000,16659,22982,27946,28905,22120,31798,35900,15683,27411,21580,23402,27442,22363,31176,27187,32841,36300,37600,19842,23314,25479,34904,26966,41200,40000,14683,38700,38500,24551,27626,26870,16442,25879,26988,29770,22653,35300,16393,36400,37700,23530,25301,37000,23640,24972,37700,32911,30875,25657,34800,32114,35300,27675,38100,25149,24352,32393,26950,30551,27344,24175,26441,36600,39300,15251,24578,31263,20671,23350,32448,29179,37000,33500,25023,28550,25175,26102,22504,25208,31166,25078,33200,15158,27079,37900,22455,34100,24965,39300,36200,34700,25661,20935,22569,35900,23420,25212,22881,22819,30088,37500,23456,24294,16838,27623,30345,36000,23481,16271,30252,23505,28275,32027,28790,37900,24194,23988,23938,35100,38300,31921,22262,28138,23554,27339,24192,29945,28405,25984,39200,32700,14047,27258,27834,29644,29465,31597,25041,28115,33197,34916,26673,25583,33767,27758,14344,22815,22836,23470,25538,27729,20635,30708,36000,24438,35100,20902,34245,26364,24741,23872,26303,33700,27808,29143,23364,38500,29169,24740,29279,21996,16829,23800,24423,22991,23977,24623,26709,35700,28917,32658,27527,29331,24813,29247,26655,30770,35800,26611,26379,22081,29817,27328,26962,30103,21538,27320,22792,28799,30926,21420,22574,25236,26753,29567,22849,16609,29926,24385,32466,29164,24931,36200,25280,30506,15388,32548,30979,30869,26200,27830,32657,23901,24309,27438,32500,30813,25026,33900,27800,18955,30819,30126,31947,29192,25905,23967,28755,30778,25934,23730,29390,22856,22736,33681,22701,31700,17217,23428,31819,23401,17550,29326,22706,21839,23302,29371,21674,32048,27426,29881,34250,23930,14380,21943,32136,16418,29471,25260,33366,33034,25600,29387,27878,28865,28729,25311,32958,27462,22089,31081,30891,21763,26472,19610,24663,23452,34600,29275,24475,31622,21955,23654,29169,26608,32590,21253,19565,32606,27966,22605,28460,31115,23687,30533,30072,23274,23813,28232,30098,32855,20533,24320,24451,15019,22557,27255,15622,22357,30135,23817,24989,24520,20317,24954,23405,15584,26835,23531,28026,18497,21503,23214,32242,28718,24127,32896,23788,24959,25455,33542,23037,22756,22651,25629,20124,22473,24281,30250,25293,27307,25989,30286,29893,21076,24190,19303,23734,21029,24794,24363,23362,30328,24792,22597,20707,23318,21727,20590,23703,23122,23915,32343,20852,26592,27939,24359,24200,20828,26576,17426,23433,24991,26470,24553,23999,22633,26780,23365,22927,24232,21282,23012,18372,27272,23704,22357,21224,24515,22802,14783,25667,30147,22411,21752,26317,23778,24917,24804,30599,22496,21220,27994,27833,23884,22891,20140,19778,24213,27800,23234,18613,22842,22132,25240,22317,23156,19399,26079,23824,23388,25075],"L":[5.94,5.91,5.91,5.88,5.82,5.8,5.8,5.8,5.8,5.77,5.77,5.77,5.76,5.76,5.75,5.74,5.73,5.72,5.72,5.72,5.7,5.7,5.7,5.69,5.69,5.68,5.67,5.67,5.65,5.64,5.64,5.63,5.62,5.62,5.61,5.61,5.6,5.59,5.59,5.59,5.58,5.58,5.57,5.57,5.57,5.57,5.56,5.56,5.56,5.56,5.56,5.55,5.55,5.55,5.55,5.55,5.55,5.55,5.54,5.54,5.54,5.54,5.53,5.53,5.53,5.53,5.53,5.52,5.52,5.52,5.51,5.5,5.5,5.5,5.49,5.49,5.49,5.48,5.48,5.48,5.48,5.47,5.47,5.47,5.46,5.46,5.46,5.46,5.46,5.46,5.46,5.45,5.45,5.45,5.45,5.45,5.45,5.44,5.44,5.44,5.44,5.44,5.43,5.43,5.42,5.41,5.41,5.41,5.41,5.4,5.4,5.4,5.39,5.39,5.39,5.39,5.38,5.38,5.38,5.38,5.38,5.37,5.37,5.37,5.37,5.36,5.36,5.35,5.35,5.34,5.34,5.34,5.34,5.34,5.34,5.33,5.33,5.33,5.33,5.32,5.32,5.32,5.32,5.32,5.32,5.32,5.32,5.32,5.31,5.31,5.31,5.31,5.31,5.31,5.31,5.3,5.3,5.3,5.3,5.3,5.29,5.29,5.28,5.28,5.27,5.27,5.27,5.27,5.27,5.27,5.26,5.26,5.26,5.26,5.26,5.25,5.25,5.25,5.25,5.25,5.25,5.24,5.24,5.24,5.24,5.24,5.23,5.23,5.23,5.22,5.22,5.22,5.21,5.21,5.21,5.21,5.2,5.2,5.2,5.2,5.2,5.2,5.19,5.19,5.19,5.18,5.18,5.18,5.18,5.18,5.17,5.17,5.17,5.17,5.17,5.16,5.16,5.16,5.16,5.16,5.16,5.15,5.15,5.15,5.15,5.15,5.15,5.14,5.14,5.14,5.14,5.14,5.14,5.13,5.13,5.13,5.13,5.12,5.12,5.12,5.12,5.11,5.11,5.11,5.11,5.11,5.11,5.11,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.09,5.09,5.09,5.09,5.09,5.09,5.08,5.08,5.08,5.08,5.07,5.07,5.07,5.07,5.07,5.07,5.07,5.06,5.06,5.06,5.06,5.06,5.06,5.06,5.05,5.05,5.05,5.05,5.04,5.04,5.04,5.03,5.03,5.03,5.03,5.03,5.03,5.03,5.03,5.02,5.02,5.02,5.02,5.02,5.01,5.01,5.01,5.01,5.01,5.0,5.0,5.0,5.0,5.0,4.99,4.99,4.99,4.99,4.99,4.98,4.98,4.98,4.98,4.98,4.97,4.97,4.97,4.97,4.97,4.96,4.96,4.96,4.96,4.96,4.95,4.95,4.95,4.95,4.94,4.94,4.94,4.94,4.94,4.93,4.93,4.93,4.93,4.93,4.93,4.93,4.93,4.93,4.92,4.92,4.92,4.92,4.92,4.91,4.91,4.91,4.91,4.91,4.91,4.91,4.91,4.91,4.9,4.9,4.9,4.9,4.9,4.9,4.9,4.9,4.89,4.89,4.89,4.89,4.89,4.89,4.89,4.89,4.89,4.88,4.88,4.88,4.88,4.88,4.88,4.88,4.88,4.87,4.87,4.87,4.87,4.87,4.87,4.86,4.86,4.86,4.86,4.86,4.86,4.86,4.85,4.85,4.85,4.85,4.84,4.84,4.84,4.84,4.84,4.84,4.84,4.83,4.83,4.83,4.83,4.83,4.83,4.82,4.82,4.82,4.82,4.82,4.82,4.82,4.81,4.81,4.81,4.81,4.8,4.8,4.8,4.8,4.79,4.79,4.79,4.79,4.79,4.78,4.78,4.78,4.78,4.78,4.78,4.78,4.78,4.78,4.78,4.77,4.77,4.77,4.77,4.77,4.77,4.77,4.77,4.76,4.76,4.76,4.75,4.75,4.75,4.75,4.75,4.74,4.74,4.74,4.74,4.73,4.73,4.73,4.73,4.73,4.73,4.72,4.71,4.71,4.71,4.71,4.7,4.7,4.7,4.7,4.7,4.69,4.69,4.69,4.69,4.69,4.69,4.69,4.69,4.68,4.68,4.68,4.68,4.68,4.68,4.68,4.67,4.67,4.66,4.66,4.66,4.65,4.65,4.65,4.64,4.64,4.64,4.64,4.64,4.64,4.64,4.64,4.63,4.63,4.63,4.63,4.63,4.63,4.63,4.63,4.62,4.62,4.62,4.62,4.61,4.61,4.61,4.61,4.6,4.6,4.6,4.6,4.6,4.6,4.59,4.59,4.59,4.59,4.59,4.59,4.58,4.58,4.58,4.58,4.58,4.58,4.58,4.58,4.57,4.57,4.57,4.57,4.57,4.57,4.57,4.56,4.56,4.56,4.56,4.55,4.55,4.55,4.55,4.55,4.55,4.55,4.55,4.55,4.55,4.54,4.54,4.54,4.54,4.54,4.53,4.53,4.53,4.53,4.53,4.53,4.52,4.52,4.52,4.52,4.52,4.52,4.52,4.51,4.51,4.51,4.51,4.51,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.49,4.49,4.49,4.48,4.48,4.48,4.48,4.48,4.48,4.47,4.47,4.46,4.46,4.45,4.45,4.45,4.44,4.44,4.44,4.44,4.43,4.43,4.43,4.42,4.42,4.42,4.42,4.42,4.41,4.41,4.41,4.41,4.41,4.4,4.4,4.4,4.4,4.39,4.39,4.39,4.39,4.39,4.39,4.38,4.38,4.38,4.37,4.37,4.37,4.37,4.37,4.37,4.36,4.36,4.36,4.36,4.36,4.36,4.35,4.35,4.34,4.34,4.33,4.33,4.33,4.32,4.32,4.32,4.31,4.31,4.31,4.3,4.3,4.3,4.3],"red":[0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,1,0,0,0,1,0,0,0,1,1,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,1,1,1,0,1,0,1,0,0,0,0,1,1,0,0,0,1,0,0,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,1,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,1,0,0,1,0,0,0,1,0,1,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,1,0,0,1,0,0,1,0,1,1,0,1,0,0,0,0,0,1,1,1,0,0,0,0,1,0,0,1,0,0,1,0,0,0,1,0,1,0,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,1,1,0,1,1,0,0,0,0,1,0,1,0,1,0,0,1,0,1,0,0,1,0,1,0,0,0,0,1,1,0,1,0,1,1,0,0,1,1,1,0,0,0,1,1,0,1,0,0,0,0,1,1,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,0,0,1,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,1,1,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,1,1,0,1,1,0,1,1,1,0,1,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,1,1,0,0,0,0,1,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,1,1,0,1,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,1,0,0,0,0],"track":{"m":20.0,"T":[35748,35428,35251,35131,35034,34958,34890,34828,34770,34714,34660,34608,34556,34504,34451,34399,34345,34290,34236,34184,34127,34068,34016,33951,33892,33827,33758,33691,33621,33545,33467,33388,33304,33220,33135,33048,32959,32868,32771,32675,32571,32472,32367,32260,32151,32039,31925,31807,31685,31562,31441,31314,31183,31052,30911,30771,30636,30489,30350,30198,30050,29896,29737,29582,29421,29264,29091,28929,28750,28583,28415,28225,28054,27874,27695,27518,27331,27155,26976,26810,26646,26503,26368,26282,26130],"L":[4.615,4.619,4.623,4.628,4.633,4.637,4.642,4.647,4.652,4.656,4.661,4.666,4.671,4.675,4.68,4.684,4.689,4.693,4.698,4.703,4.707,4.712,4.716,4.72,4.725,4.729,4.733,4.738,4.742,4.746,4.75,4.755,4.759,4.763,4.767,4.771,4.775,4.779,4.783,4.787,4.792,4.795,4.799,4.803,4.807,4.811,4.815,4.819,4.823,4.827,4.831,4.834,4.838,4.842,4.846,4.849,4.853,4.857,4.86,4.864,4.868,4.871,4.875,4.879,4.882,4.886,4.889,4.893,4.897,4.9,4.903,4.907,4.91,4.914,4.917,4.921,4.924,4.928,4.931,4.935,4.938,4.942,4.945,4.949,4.953]},"tams":{"T":[22500,23554,24699,25693,26265,26657,26747,26596,26114,25361,24458,23343],"L":[4.306,4.485,4.648,4.817,4.952,5.141,5.288,5.407,5.513,5.586,5.637,5.683]}};
+(function () {
+  const TAU = 2 * Math.PI;
+  const dark = () => document.documentElement.getAttribute("data-theme") === "dark";
+  const STAR_COLS = ["#9bb0ff", "#cad7ff", "#fff4ea", "#ffd2a1", "#ffb478"];
+  function setup(cv) {
+    const dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+  function glow(ctx, x, y, r, rgb, a) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4);
+    g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.4, `rgba(${rgb},${a})`); g.addColorStop(0.45, `rgba(${rgb},${0.3 * a})`); g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, TAU); ctx.fill();
+  }
+  const mixRGB = (a, b, f) => a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",");
+
+  /* ---------------- option 1: accretion onto the photo ---------------- */
+  (function () {
+    const root = document.getElementById("v1"), img = root.querySelector(".photo");
+    const B = setup(root.querySelector(".back")), F = setup(root.querySelector(".front"));
+    const cx = B.w / 2, cy = B.h / 2, RP = 85, RD = 118, N = 700, REL = 3.2, FLY = 1.6;
+    let t0 = performance.now(), parts = [];
+    function reset() {
+      t0 = performance.now();
+      parts = Array.from({ length: N }, () => ({ d: Math.random() * REL, j: Math.random() - 0.5, c: STAR_COLS[(Math.random() * 5) | 0], end: Math.random() * TAU }));
+    }
+    function frame(now) {
+      const t = (now - t0) / 1000, done = Math.min(1, t / (REL + FLY));
+      // donor orbits slowly; it shrinks and turns blue as it loses its envelope
+      const phi = Math.PI * 1.08 + 0.12 * t, rr = 150;
+      const dx = cx + rr * Math.cos(phi), dy = cy + 0.42 * rr * Math.sin(phi);
+      const f = Math.min(1, t / (REL + 0.5)), rDon = 26 - 18 * f;
+      B.ctx.clearRect(0, 0, B.w, B.h); F.ctx.clearRect(0, 0, F.w, F.h);
+      glow(F.ctx, dx, dy, rDon, mixRGB([255, 160, 70], [150, 195, 255], f), 1);
+      let absorbed = 0;
+      for (const p of parts) {
+        const s = (t - p.d) / FLY;
+        if (s >= 1) { absorbed++; continue; }
+        if (s <= 0) continue;
+        let x, y;
+        const ex = cx + RD * Math.cos(Math.PI), ey = cy;
+        if (s < 0.35) { // stream from the inner Lagrange point
+          const k = s / 0.35, lx = dx + (rDon + 2) * Math.cos(phi + Math.PI) * 0.9, ly = dy + (rDon + 2) * Math.sin(phi + Math.PI) * 0.9;
+          const qx = (lx + ex) / 2 + 8 * p.j, qy = Math.max(ly, ey) + 45;
+          x = (1 - k) ** 2 * lx + 2 * k * (1 - k) * qx + k * k * ex; y = (1 - k) ** 2 * ly + 2 * k * (1 - k) * qy + k * k * ey + 6 * p.j;
+        } else { // disk: spiral onto the photo's edge
+          const u = (s - 0.35) / 0.65, a = Math.PI - u * (1.6 * TAU), r = RD + (RP - RD) * u;
+          x = cx + r * Math.cos(a); y = cy + 0.95 * r * Math.sin(a);
+        }
+        F.ctx.fillStyle = p.c; F.ctx.globalAlpha = s > 0.9 ? (1 - s) * 10 : 1;
+        F.ctx.fillRect(x - 1, y - 1, 2, 2);
+      }
+      F.ctx.globalAlpha = 1;
+      const acc = absorbed / N;
+      img.style.opacity = 0.12 + 0.88 * acc;
+      img.style.transform = `translate(-50%,-50%) scale(${0.9 + 0.1 * acc})`;
+      if (acc > 0.02 && acc < 1) { // faint disk glow while accreting
+        F.ctx.strokeStyle = `rgba(255,220,170,${0.25 * (1 - acc)})`; F.ctx.lineWidth = 10;
+        F.ctx.beginPath(); F.ctx.ellipse(cx, cy, RD - 12, 0.95 * (RD - 12), 0, 0, TAU); F.ctx.stroke();
+      }
+      requestAnimationFrame(frame);
+    }
+    root.addEventListener("mouseenter", reset);
+    reset(); requestAnimationFrame(frame);
+  })();
+
+  /* ---------------- option 2: orbiting companion ---------------- */
+  (function () {
+    const root = document.getElementById("v2");
+    const B = setup(root.querySelector(".back")), F = setup(root.querySelector(".front"));
+    const cx = B.w / 2, cy = B.h / 2, A = 160, Bax = 42, TILT = -0.18, P = 9;
+    let hover = 0, target = 0;
+    root.addEventListener("mouseenter", () => { target = 1; });
+    root.addEventListener("mouseleave", () => { target = 0; });
+    const pt = (a) => { const x = A * Math.cos(a), y = Bax * Math.sin(a); return [cx + x * Math.cos(TILT) - y * Math.sin(TILT), cy + x * Math.sin(TILT) + y * Math.cos(TILT)]; };
+    function orbit(ctx, a0, a1, col) {
+      ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath();
+      for (let k = 0; k <= 60; k++) { const [x, y] = pt(a0 + (a1 - a0) * k / 60); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+    }
+    function lobe(ctx, x0, r, tip, a) { // teardrop Roche lobe pointing to the inner Lagrange point
+      const D = tip - x0, sg = Math.sign(D);
+      ctx.beginPath(); ctx.moveTo(tip, cy);
+      ctx.bezierCurveTo(x0 + 0.55 * D, cy - 0.3 * r, x0 + 0.45 * sg * r, cy - r, x0, cy - r);
+      ctx.arc(x0, cy, r, -Math.PI / 2, Math.PI / 2, sg > 0);
+      ctx.bezierCurveTo(x0 + 0.45 * sg * r, cy + r, x0 + 0.55 * D, cy + 0.3 * r, tip, cy);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = `rgba(139,147,255,${a})`; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
+    }
+    function frame(now) {
+      const t = now / 1000, a = (t / P) * TAU;
+      hover += (target - hover) * 0.08;
+      B.ctx.clearRect(0, 0, B.w, B.h); F.ctx.clearRect(0, 0, F.w, F.h);
+      const col = dark() ? "rgba(255,255,255,0.18)" : "rgba(15,23,42,0.18)";
+      orbit(B.ctx, Math.PI, TAU, col); orbit(F.ctx, 0, Math.PI, col); // back half behind the photo, front half over it
+      const [x, y] = pt(a), front = Math.sin(a) > 0, z = 0.85 + 0.15 * Math.sin(a);
+      glow(front ? F.ctx : B.ctx, x, y, 9 * z, "150,195,255", 1);
+      if (hover > 0.01) { lobe(F.ctx, cx, 98, cx + 132, 0.8 * hover); lobe(F.ctx, cx + 215, 48, cx + 132, 0.8 * hover); }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  /* ---------------- option 3: HR diagram of the IACOB sample ---------------- */
+  (function () {
+    const root = document.getElementById("v3"), C = setup(root.querySelector(".hrd"));
+    const lx = (T) => Math.log10(T), X0 = lx(52000), X1 = lx(12000), Y0 = 4.1, Y1 = 6.1, pad = 8;
+    const px = (T) => pad + (lx(T) - X0) / (X1 - X0) * (C.w - 2 * pad), py = (L) => C.h - pad - (L - Y0) / (Y1 - Y0) * (C.h - 2 * pad);
+    const n = HRD.T.length, order = [...Array(n).keys()].sort(() => Math.random() - 0.5), when = new Array(n);
+    order.forEach((k, r) => { when[k] = (r / n) * 1.2; });
+    let t0 = performance.now();
+    root.addEventListener("mouseenter", () => { t0 = performance.now(); });
+    function frame(now) {
+      const t = (now - t0) / 1000, ctx = C.ctx, fg = dark() ? "242,244,248" : "15,23,42";
+      ctx.clearRect(0, 0, C.w, C.h);
+      ctx.strokeStyle = `rgba(${fg},0.35)`; ctx.lineWidth = 1; ctx.strokeRect(0.5, 0.5, C.w - 1, C.h - 1);
+      const redOn = Math.min(1, Math.max(0, (t - 3.4) / 0.8));
+      for (let k = 0; k < n; k++) {
+        const a = Math.min(1, Math.max(0, (t - when[k]) / 0.3));
+        if (!a) continue;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = HRD.red[k] && redOn ? `rgba(255,77,77,${0.4 + 0.6 * redOn})` : `rgba(${fg},0.55)`;
+        ctx.fillRect(px(HRD.T[k]) - 1.2, py(HRD.L[k]) - 1.2, 2.4, 2.4);
+      }
+      ctx.globalAlpha = 1;
+      // the track draws itself, then the TAMS line appears
+      const tr = HRD.track, m = Math.floor(Math.min(1, Math.max(0, (t - 1.3) / 1.4)) * (tr.T.length - 1));
+      ctx.strokeStyle = "#ffb000"; ctx.lineWidth = 2; ctx.beginPath();
+      for (let k = 0; k <= m; k++) { const x = px(tr.T[k]), y = py(tr.L[k]); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      if (m > 0) ctx.stroke();
+      const tamsA = Math.min(1, Math.max(0, (t - 2.8) / 0.6));
+      if (tamsA) {
+        ctx.strokeStyle = `rgba(${fg},${tamsA})`; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.8; ctx.beginPath();
+        HRD.tams.T.forEach((T, k) => { const x = px(T), y = py(HRD.tams.L[k]); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  document.getElementById("toggle").onclick = () => { const t = dark() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t); localStorage.setItem("theme", t); };
+})();
+</script>
+</body>
+</html>

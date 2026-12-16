@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thibault Lechien</title>
+  <link rel="icon" href="/assets/galaxy.png">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Option A: minimal, text-first, single column */
+    :root { --bg: #fdfcf9; --text: #1b1b1b; --muted: #6b6b6b; --line: #e6e3dc; --accent: #9a3b1f; }
+    [data-theme="dark"] { --bg: #121212; --text: #ececec; --muted: #9a9a9a; --line: #2a2a2a; --accent: #f0a37f; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font: 17px/1.65 "Source Serif 4", Georgia, serif; }
+    main { max-width: 660px; margin: 0 auto; padding: 5rem 1.5rem 3rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 2.5rem; }
+    header img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+    h1 { font-size: 2rem; font-weight: 600; line-height: 1.1; }
+    .role { color: var(--muted); font-family: Inter, sans-serif; font-size: 0.95rem; margin-top: 0.3rem; }
+    .links { font-family: Inter, sans-serif; font-size: 0.9rem; margin-top: 0.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    h2 { font-size: 0.8rem; font-family: Inter, sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em;
+         color: var(--muted); margin: 3rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--line); }
+    p + p { margin-top: 0.8rem; }
+    ul { list-style: none; }
+    .work li { padding: 0.7rem 0; display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.5rem; }
+    .work .yr { color: var(--muted); font-family: Inter, sans-serif; font-size: 0.85rem; padding-top: 0.2rem; }
+    .work .t { font-weight: 600; }
+    .work .d { color: var(--muted); font-size: 0.95rem; }
+    .work .l { font-family: Inter, sans-serif; font-size: 0.82rem; margin-top: 0.15rem; }
+    .work .l a + a { margin-left: 0.8rem; }
+    .talks li { padding: 0.35rem 0; }
+    footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted);
+             font-family: Inter, sans-serif; font-size: 0.82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    .toggle { position: fixed; top: 1rem; right: 1rem; background: none; border: 1px solid var(--line); color: var(--text);
+              border-radius: 50%; width: 2.2rem; height: 2.2rem; cursor: pointer; font-size: 1rem; }
+  </style>
+</head>
+<body>
+<button class="toggle" id="toggle" aria-label="Toggle dark mode">&#9680;</button>
+<main>
+  <header>
+    <img src="/assets/IMG_1624.jpg" alt="Thibault Lechien">
+    <div>
+      <h1>Thibault Lechien</h1>
+      <div class="role">PhD student, Max Planck Institute for Astrophysics</div>
+      <div class="links">
+        <a href="mailto:lechien@mpa-garching.mpg.de">Email</a>
+        <a href="/assets/CV.pdf">CV</a>
+        <a href="https://scholar.google.be/citations?user=ohWNXuEAAAAJ">Scholar</a>
+        <a href="https://orcid.org/0000-0001-6284-2842">ORCID</a>
+        <a href="https://www.linkedin.com/in/tlechien">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <p>I work on massive stars and binary evolution with Selma de Mink, using data-driven methods to solve inverse problems in astrophysics.</p>
+  <p>Before my PhD, I was a research assistant in the Gravitational Astrophysics Lab at NASA Goddard and did an MSc in Computer Science at KU Leuven, with AI-for-astrophysics projects at NASA and ESA.</p>
+
+  <h2>Research</h2>
+  <ul class="work">
+    <li><span class="yr">2026</span><div><div class="t">You're Gonna Need a Bigger Core</div>
+      <div class="d">Hundreds of observed OB stars show that massive stars mix far above their cores, leaving much larger helium cores than models assume.</div>
+      <div class="l"><a href="/overshooting/">Interactive post</a><a href="https://arxiv.org/abs/2608.02540">Paper</a></div></div></li>
+    <li><span class="yr">2025</span><div><div class="t">Binary stars take what they get</div>
+      <div class="d">Companions in close binaries accrete much of the mass they receive, in conflict with common models.</div>
+      <div class="l"><a href="/mass-transfer/">Interactive post</a><a href="https://arxiv.org/abs/2505.14780">Paper</a></div></div></li>
+    <li><span class="yr">2024</span><div><div class="t">Neutron stars in multiwavelength</div>
+      <div class="d">Neural-network emulators infer neutron star masses, radii and magnetic fields from NICER and Fermi data, 10<sup>7</sup>&times; faster.</div></div></li>
+    <li><span class="yr">2023</span><div><div class="t">Dark matter in the Galactic Center</div>
+      <div class="d">Reconstructing the dark matter distribution from stellar orbits, without assuming what it is made of.</div>
+      <div class="l"><a href="https://doi.org/10.1051/0004-6361/202347738">Paper</a></div></div></li>
+    <li><span class="yr">2022</span><div><div class="t">Neural networks for confined particles</div>
+      <div class="d">Reconstructing spectral functions and complex poles of confined particles.</div>
+      <div class="l"><a href="https://scipost.org/SciPostPhys.13.4.097/pdf">Paper</a></div></div></li>
+    <li><span class="yr">2022</span><div><div class="t">Instance space of the Hamiltonian completion problem</div>
+      <div class="d">Evolving diverse graph instances to benchmark algorithms fairly.</div>
+      <div class="l"><a href="https://doi.org/10.1016/j.cor.2022.106019">Paper</a></div></div></li>
+  </ul>
+
+  <h2>Talks</h2>
+  <ul class="talks">
+    <li><a href="https://www.youtube.com/watch?v=BAhX5P8xdm8&t=890">IAU Working Group on B stars seminar</a> &middot; December 2025</li>
+    <li><a href="https://www.youtube.com/watch?v=v-tlV2J0nCU&t=50">AstroAI workshop, Center for Astrophysics | Harvard &amp; Smithsonian</a></li>
+  </ul>
+
+  <footer>
+    <span>PhD <span id="phd">0%</span> done</span>
+    <span><a href="/free-time/">Free time</a> &middot; <a href="https://www.fuckupmysite.com/?url=https%3A%2F%2Fthibaultle.github.io&torchCursor=true&comicSans=true&fakeCursors=true&peskyFly=true">Tired of reading this?</a></span>
+  </footer>
+</main>
+<script>
+  document.getElementById('toggle').onclick = () => { const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t); localStorage.setItem('theme', t); };
+  const a = new Date('2024-10-01'), b = new Date('2028-10-01');
+  setInterval(() => { document.getElementById('phd').textContent = (Math.min(100, (Date.now() - a) / (b - a) * 100)).toFixed(6) + '%'; }, 50);
+</script>
+</body>
+</html>
