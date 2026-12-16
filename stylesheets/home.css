@@ -137,3 +137,12 @@ details.more[open] summary::before { content: "\2212 "; }
 a.ttag { text-decoration: none; }
 a.ttag:hover { background: var(--accent); color: #0b1020; }
 .pubs div > span b { color: var(--accent); font-weight: 700; font-size: 1.05em; opacity: 1; }
+a.logo { text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+a.logo:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--accent); }
+.timeline a.org { color: inherit; }
+.timeline a.org:hover { color: var(--accent); }
+.tile h3 a { color: inherit; }
+.tile h3 a:hover { color: var(--accent); }
+.dark-only { display: none !important; }
+[data-theme="dark"] .light-only { display: none !important; }
+[data-theme="dark"] .dark-only { display: block !important; }
