@@ -22,7 +22,7 @@
       bg: "#ffffff", fg: "#0f172a", grid: "#e2e8f0", muted: "#64748b",
       star: "#8a94a6", red: "#d62728", track: "#334155", gold: "#e69f00", blue: "#3b6fe0",
       green: "#2ca02c", grey: "#8c8c8c", cmap: ["#d62728", "#6a0dad", "#648fff"], labelBg: "rgba(255,255,255,0.75)",
-      bandFill: "rgba(79,70,229,0.05)", sigma: "rgba(230,159,0,0.22)",
+      bandFill: "rgba(34,41,80,0.05)", sigma: "rgba(230,159,0,0.22)",
     },
   };
   const theme = () => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");

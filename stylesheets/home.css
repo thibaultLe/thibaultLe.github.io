@@ -5,11 +5,11 @@
 
 :root {
   --bg: #ffffff; --bg2: #f6f7fb; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
-  --accent: #4f46e5; --accent-2: #4338ca; --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  --accent: #2d4aa0; --accent-2: #222950; --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
 }
 [data-theme="dark"] {
   --bg: #0b1020; --bg2: #0f1528; --card: #111830; --text: #f2f4f8; --muted: #a8b0c0; --border: #232b45;
-  --accent: #8b93ff; --accent-2: #a5abff; --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --accent: #7fa7e8; --accent-2: #a3c1f0; --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--bg); color: var(--text); font: 16px/1.65 Inter, sans-serif; -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s; }
@@ -82,7 +82,7 @@ h2.section { font-family: Montserrat, sans-serif; font-size: 1.45rem; font-weigh
 
 /* ---------- day/night toggle (from the original page) ---------- */
 .theme-switch-wrapper { position: fixed; top: 1rem; right: 1rem; z-index: 100; }
-:root { --toggleHeight: 2em; --toggleWidth: 3.75em; --toggleBtnRadius: 1.25em; --bgColor--night: #423966; --mooncolor: #D9FBFF; }
+:root { --toggleHeight: 2em; --toggleWidth: 3.75em; --toggleBtnRadius: 1.25em; --bgColor--night: #222950; --mooncolor: #D9FBFF; }
 .tdnn { margin: 0 auto; font-size: 100%; position: relative; height: var(--toggleHeight); width: var(--toggleWidth);
         border-radius: var(--toggleHeight); transition: all 500ms ease-in-out; background: var(--bgColor--night); cursor: pointer; }
 .day { background: #FFBF71; }
